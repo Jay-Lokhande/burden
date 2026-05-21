@@ -36,6 +36,34 @@ npm run build
 npm start
 ```
 
+## Deploy to Vercel
+
+This app is a standard Next.js project with static pages. No environment variables are required (data stays in the browser via `localStorage`).
+
+### Option A — Import from GitHub (recommended)
+
+1. Push `main` to [github.com/Jay-Lokhande/burden](https://github.com/Jay-Lokhande/burden) if it is not already there.
+2. Open [vercel.com/new](https://vercel.com/new) and sign in with GitHub.
+3. Import the **burden** repository.
+4. Keep the defaults:
+   - **Framework Preset:** Next.js
+   - **Build Command:** `npm run build`
+   - **Install Command:** `npm install`
+   - **Root Directory:** `.` (repo root)
+5. Click **Deploy**.
+
+Vercel assigns an `*.vercel.app` URL. Voice input works on the deployed HTTPS URL (Chrome or Edge recommended).
+
+### Option B — Vercel CLI
+
+```bash
+npx vercel login
+npx vercel          # preview deployment
+npx vercel --prod   # production
+```
+
+Run these from the project root after dependencies are installed.
+
 ## Project structure
 
 ```
@@ -115,6 +143,14 @@ Legacy vents without a room are migrated automatically on first load.
 - Browser **Web Speech API** only — no recordings saved, speech → text only
 - Languages: English (India) default, English, Hindi, Hinglish (`kuch_speech_lang`)
 - Works best in Chrome / Edge; Safari support varies
+
+## Release room
+
+Symbolic private space at `/release-room` — not violence, only emotional release:
+
+- Choose abstract **male / female / neutral** silhouette and name it (Boss, Dad, Priya, Myself…)
+- **Write words** onto the room, **tap** the form gently (soft ripples), **burst stress bubbles**, **drag and throw** frustration notes away
+- After a few releases, enter a calm state: *“That’s enough for today.”*
 
 ## Unsent letters
 

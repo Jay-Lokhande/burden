@@ -260,6 +260,172 @@ body {
   mask-image: linear-gradient(to bottom, black 70%, transparent);
 }
 
+/* Release room */
+.release-arena {
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 50% 85%,
+      rgba(196, 168, 130, 0.06),
+      transparent 65%
+    ),
+    var(--bg-surface);
+}
+
+.release-arena-mist {
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(120, 110, 100, 0.08),
+    transparent 55%
+  );
+}
+
+.release-silhouette {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.release-silhouette-tapped {
+  transform: scale(0.97);
+}
+
+.release-silhouette-zone {
+  cursor: pointer;
+}
+
+.release-ripple {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 168, 130, 0.45);
+  background: rgba(196, 168, 130, 0.08);
+}
+
+.release-ripple-expand {
+  animation: release-ripple 0.85s ease-out forwards;
+}
+
+@keyframes release-ripple {
+  from {
+    opacity: 0.7;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+.release-bubble-float {
+  animation: release-bubble-float 5s ease-in-out infinite;
+}
+
+@keyframes release-bubble-float {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-8px);
+  }
+}
+
+.release-bubble:hover {
+  background: rgba(196, 168, 130, 0.12);
+  border-color: rgba(196, 168, 130, 0.4);
+}
+
+.release-burst {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(196, 168, 130, 0.35) 0%,
+    transparent 70%
+  );
+}
+
+.release-burst-animate {
+  animation: release-burst 0.65s ease-out forwards;
+}
+
+@keyframes release-burst {
+  from {
+    opacity: 1;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+.release-floating-word {
+  transform: translate(-50%, -50%);
+  text-shadow: 0 0 24px var(--accent-glow);
+}
+
+.release-word-drift {
+  animation: release-word-drift 5s ease-out forwards;
+}
+
+@keyframes release-word-drift {
+  from {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(-48px);
+  }
+}
+
+.release-note-throw {
+  animation: release-note-throw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes release-note-throw {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(120%, -80%) rotate(24deg)
+      scale(0.6);
+  }
+}
+
+.release-calm {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 30%,
+    rgba(90, 100, 95, 0.12),
+    transparent 70%
+  );
+}
+
+.release-calm-enter {
+  animation: fade-in 1.2s ease forwards;
+}
+
+.release-calm-orb {
+  background: radial-gradient(
+    circle,
+    rgba(196, 168, 130, 0.2) 0%,
+    rgba(196, 168, 130, 0.04) 50%,
+    transparent 70%
+  );
+  animation: gentle-pulse 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .release-bubble-float,
+  .release-word-drift,
+  .release-note-throw,
+  .release-ripple-expand,
+  .release-burst-animate,
+  .release-calm-orb {
+    animation: none;
+  }
+}
+
 /* Unsent letter */
 .letter-document {
   border-radius: 1rem;

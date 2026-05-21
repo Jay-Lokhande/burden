@@ -24,6 +24,7 @@ export const VENT_FILTERS = [
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
+  { href: "/release-room", label: "Release" },
   { href: "/my-space", label: "My Space" },
 ] as const;
 
