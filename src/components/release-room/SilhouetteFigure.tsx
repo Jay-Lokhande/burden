@@ -6,19 +6,21 @@ interface SilhouetteFigureProps {
   type: SilhouetteType;
   className?: string;
   tapped?: boolean;
+  strongTap?: boolean;
 }
 
 export function SilhouetteFigure({
   type,
   className = "",
   tapped = false,
+  strongTap = false,
 }: SilhouetteFigureProps) {
   const paths = SILHOUETTE_PATHS[type];
 
   return (
     <svg
       viewBox="0 0 120 280"
-      className={`release-silhouette ${tapped ? "release-silhouette-tapped" : ""} ${className}`.trim()}
+      className={`release-silhouette ${tapped ? (strongTap ? "release-silhouette-tapped-strong" : "release-silhouette-tapped") : ""} ${className}`.trim()}
       aria-hidden
     >
       <defs>

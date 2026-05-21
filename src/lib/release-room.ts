@@ -1,6 +1,12 @@
-import type { SilhouetteType } from "@/types/release-room";
+import type { EmotionalMood, SilhouetteType } from "@/types/release-room";
 
 export const RELEASE_ROOM_STORAGE_KEY = "kuch_release_room_session";
+
+export const SESSION_MAX_MS = 90_000;
+
+export const CALM_MESSAGE = "That's enough for today.";
+
+export const METER_FINISH_THRESHOLD = 12;
 
 export const SILHOUETTE_OPTIONS: {
   id: SilhouetteType;
@@ -24,6 +30,87 @@ export const SILHOUETTE_OPTIONS: {
   },
 ];
 
+export const MOOD_OPTIONS: {
+  id: EmotionalMood;
+  label: string;
+  description: string;
+}[] = [
+  {
+    id: "sad",
+    label: "Sad",
+    description: "Slow, soft letting go",
+  },
+  {
+    id: "frustrated",
+    label: "Frustrated",
+    description: "Steady symbolic release",
+  },
+  {
+    id: "angry",
+    label: "Angry",
+    description: "Stronger symbolic outlet",
+  },
+  {
+    id: "numb",
+    label: "Numb",
+    description: "Gentle, gradual easing",
+  },
+];
+
+export interface MoodConfig {
+  meterDrain: number;
+  throwDistancePx: number;
+  initialBubbles: number;
+  scribbleEnabled: boolean;
+  strongTap: boolean;
+  hardWordThrow: boolean;
+  arenaTone: string;
+  hint: string;
+}
+
+export const MOOD_CONFIG: Record<EmotionalMood, MoodConfig> = {
+  sad: {
+    meterDrain: 10,
+    throwDistancePx: 80,
+    initialBubbles: 5,
+    scribbleEnabled: false,
+    strongTap: false,
+    hardWordThrow: false,
+    arenaTone: "release-arena--sad",
+    hint: "Place words softly · gentle taps · let bubbles go",
+  },
+  frustrated: {
+    meterDrain: 14,
+    throwDistancePx: 64,
+    initialBubbles: 6,
+    scribbleEnabled: false,
+    strongTap: false,
+    hardWordThrow: false,
+    arenaTone: "release-arena--frustrated",
+    hint: "Throw notes away · burst what weighs on you",
+  },
+  angry: {
+    meterDrain: 20,
+    throwDistancePx: 40,
+    initialBubbles: 8,
+    scribbleEnabled: true,
+    strongTap: true,
+    hardWordThrow: true,
+    arenaTone: "release-arena--angry",
+    hint: "Scribble · sling words · tap the form · burst bubbles",
+  },
+  numb: {
+    meterDrain: 7,
+    throwDistancePx: 90,
+    initialBubbles: 4,
+    scribbleEnabled: false,
+    strongTap: false,
+    hardWordThrow: false,
+    arenaTone: "release-arena--numb",
+    hint: "Small releases add up · no rush",
+  },
+};
+
 export const NAME_SUGGESTIONS = [
   "Boss",
   "Dad",
@@ -41,9 +128,17 @@ export const QUICK_NOTE_PHRASES = [
   "Not fair",
 ];
 
-export const CALM_MESSAGE = "That's enough for today.";
+export const ANGRY_QUICK_WORDS = [
+  "Enough",
+  "Unfair",
+  "Why",
+  "Stop",
+  "Tired",
+];
 
-export const MIN_RELEASE_ACTIONS = 4;
+export function getMoodConfig(mood: EmotionalMood): MoodConfig {
+  return MOOD_CONFIG[mood];
+}
 
 export function createId(): string {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
@@ -55,6 +150,7 @@ export function createId(): string {
 export function loadLastSession(): {
   silhouette: SilhouetteType;
   name: string;
+  mood: EmotionalMood;
 } | null {
   if (typeof window === "undefined") return null;
   try {
@@ -63,13 +159,27 @@ export function loadLastSession(): {
     const parsed = JSON.parse(raw) as {
       silhouette?: SilhouetteType;
       name?: string;
+      mood?: EmotionalMood;
     };
     if (
       parsed.silhouette &&
       parsed.name &&
-      SILHOUETTE_OPTIONS.some((o) => o.id === parsed.silhouette)
+      parsed.mood &&
+      SILHOUETTE_OPTIONS.some((o) => o.id === parsed.silhouette) &&
+      MOOD_OPTIONS.some((o) => o.id === parsed.mood)
     ) {
-      return { silhouette: parsed.silhouette, name: parsed.name.trim() };
+      return {
+        silhouette: parsed.silhouette,
+        name: parsed.name.trim(),
+        mood: parsed.mood,
+      };
+    }
+    if (parsed.silhouette && parsed.name) {
+      return {
+        silhouette: parsed.silhouette,
+        name: parsed.name.trim(),
+        mood: "frustrated",
+      };
     }
   } catch {
     return null;
@@ -80,11 +190,12 @@ export function loadLastSession(): {
 export function saveLastSession(
   silhouette: SilhouetteType,
   name: string,
+  mood: EmotionalMood,
 ): void {
   if (typeof window === "undefined") return;
   localStorage.setItem(
     RELEASE_ROOM_STORAGE_KEY,
-    JSON.stringify({ silhouette, name: name.trim() }),
+    JSON.stringify({ silhouette, name: name.trim(), mood }),
   );
 }
 

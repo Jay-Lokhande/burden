@@ -25,7 +25,7 @@ export function ReleaseRoomExperience() {
   }, []);
 
   const handleBegin = useCallback((next: ReleaseRoomSession) => {
-    saveLastSession(next.silhouette, next.name);
+    saveLastSession(next.silhouette, next.name, next.mood);
     setSession(next);
     setPhase("release");
   }, []);
@@ -73,6 +73,7 @@ export function ReleaseRoomExperience() {
     <ReleaseSetup
       initialSilhouette={session?.silhouette ?? "neutral"}
       initialName={session?.name ?? ""}
+      initialMood={session?.mood ?? "frustrated"}
       onBegin={handleBegin}
     />
   );

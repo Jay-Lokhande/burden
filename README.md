@@ -146,11 +146,14 @@ Legacy vents without a room are migrated automatically on first load.
 
 ## Release room
 
-Symbolic private space at `/release-room` — not violence, only emotional release:
+Symbolic private space at `/release-room` — abstract only, never realistic violence or harm:
 
+- **Moods:** Sad, Frustrated, Angry, Numb — each adjusts release intensity
 - Choose abstract **male / female / neutral** silhouette and name it (Boss, Dad, Priya, Myself…)
-- **Write words** onto the room, **tap** the form gently (soft ripples), **burst stress bubbles**, **drag and throw** frustration notes away
-- After a few releases, enter a calm state: *“That’s enough for today.”*
+- **Stress release meter** drops as you release; **90 second** session cap
+- **Angry mode:** harder word slings, rage scribble, stronger symbolic taps, more bubbles — still abstract
+- All modes: words on screen, throwable notes, bubble bursts, gentle silhouette taps
+- Session ends in calm state: *“That’s enough for today.”*
 
 ## Unsent letters
 
